@@ -70,6 +70,13 @@ public final class BlockMappingWriter {
         return ConversionContext.NAMESPACE + "_" + javaBlock.substring(javaBlock.indexOf(':') + 1);
     }
 
+    private static JsonObject box(float[] box) {
+        JsonObject json = new JsonObject();
+        json.add("origin", Json.array(box[0], box[1], box[2]));
+        json.add("size", Json.array(box[3], box[4], box[5]));
+        return json;
+    }
+
     private static JsonObject components(BlockSpec block) {
         JsonObject components = new JsonObject();
         if (block.displayName() != null) {
@@ -77,6 +84,13 @@ public final class BlockMappingWriter {
         }
         components.addProperty("geometry", block.geometry() != null ? block.geometry() : FULL_BLOCK_GEOMETRY);
         components.addProperty("destructible_by_mining", block.destroyTime());
+        if (block.selectionBox() != null) {
+            components.add("selection_box", box(block.selectionBox()));
+        }
+        if (block.passable()) {
+            // Geyser already copies the Java state's (empty) collision; written out so the intent is visible.
+            components.add("collision_box", box(new float[6]));
+        }
         if (block.lightEmission() > 0) {
             components.addProperty("light_emission", block.lightEmission());
         }

@@ -12,6 +12,9 @@ import java.util.Map;
  * @param rotationX   Java blockstate variant rotation around X, in degrees (multiple of 90)
  * @param rotationY   Java blockstate variant rotation around Y, in degrees (multiple of 90)
  * @param destroyTime seconds to mine, as Bedrock's {@code destructible_by_mining}
+ * @param selectionBox Bedrock selection box {originX, originY, originZ, sizeX, sizeY, sizeZ}, or null for the
+ *                     Java state's outline (Geyser's default)
+ * @param passable    the Java state has no collision (tripwire), so the Bedrock block gets none either
  */
 public record BlockSpec(
         String name,
@@ -22,8 +25,16 @@ public record BlockSpec(
         int rotationX,
         int rotationY,
         float destroyTime,
-        int lightEmission
+        int lightEmission,
+        float[] selectionBox,
+        boolean passable
 ) {
+
+    public BlockSpec(String name, String javaState, String displayName, String geometry, Map<String, Material> materials,
+                     int rotationX, int rotationY, float destroyTime, int lightEmission) {
+        this(name, javaState, displayName, geometry, materials, rotationX, rotationY, destroyTime, lightEmission, null,
+                false);
+    }
 
     public record Material(String texture, String renderMethod) {
     }

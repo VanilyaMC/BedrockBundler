@@ -6,6 +6,7 @@ import dev.bedrockbundler.common.spec.Bundle;
 import dev.bedrockbundler.common.spec.ItemSpec;
 import org.geysermc.event.subscribe.Subscribe;
 import org.geysermc.geyser.api.block.custom.CustomBlockData;
+import org.geysermc.geyser.api.block.custom.component.BoxComponent;
 import org.geysermc.geyser.api.block.custom.component.CustomBlockComponents;
 import org.geysermc.geyser.api.block.custom.component.GeometryComponent;
 import org.geysermc.geyser.api.block.custom.component.MaterialInstance;
@@ -297,6 +298,15 @@ public final class BedrockBundlerExtension implements Extension {
                 .lightEmission(spec.lightEmission());
         if (spec.displayName() != null) {
             components.displayName(spec.displayName());
+        }
+        float[] selection = spec.selectionBox();
+        if (selection != null) {
+            components.selectionBox(new BoxComponent(selection[0], selection[1], selection[2],
+                    selection[3], selection[4], selection[5]));
+        }
+        if (spec.passable()) {
+            // Without a collision component Bedrock collides with a full cube.
+            components.collisionBoxes(BoxComponent.emptyBox());
         }
         if (spec.rotationX() != 0 || spec.rotationY() != 0) {
             // Java blockstate rotations are clockwise seen from above; Bedrock's Y rotation is the other way.
