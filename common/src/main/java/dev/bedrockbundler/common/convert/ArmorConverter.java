@@ -174,7 +174,7 @@ final class ArmorConverter {
         if (image == null) {
             return null;
         }
-        String bedrockTexture = "textures/" + ConversionContext.NAMESPACE + "/armor/" + flat;
+        String bedrockTexture = PackPaths.fit("textures/" + ConversionContext.NAMESPACE + "/armor/" + flat);
         JsonObject materials = ItemConverter.stringMap("armor", "armor", "armor_enchanted", "armor_enchanted");
         JsonObject textures = ItemConverter.stringMap("armor", bedrockTexture, "armor_glint", ARMOR_GLINT);
         String controller = ARMOR_CONTROLLER;
@@ -256,7 +256,7 @@ final class ArmorConverter {
             ctx.log().warn("Elytra " + bedrockId + ": wings texture " + textureId + " not found");
             return null;
         }
-        String bedrockTexture = "textures/" + ConversionContext.NAMESPACE + "/armor/" + flat;
+        String bedrockTexture = PackPaths.fit("textures/" + ConversionContext.NAMESPACE + "/armor/" + flat);
         ctx.bedrockPack().file(bedrockTexture + ".png", Textures.png(image));
         writeArmorController();
         if (vanillaElytra == null) {
@@ -320,7 +320,7 @@ final class ArmorConverter {
                 image = padded;
             }
             String name = body.javaLayer().replace("_body", "");
-            String bedrockTexture = "textures/" + ConversionContext.NAMESPACE + "/armor/" + flat + "_" + name;
+            String bedrockTexture = PackPaths.fit("textures/" + ConversionContext.NAMESPACE + "/armor/" + flat + "_" + name);
             ctx.bedrockPack().file(bedrockTexture + ".png", Textures.png(image));
             materials.addProperty(name, "armor");
             if (body.source() != null) {

@@ -197,7 +197,7 @@ public final class ItemConverter {
         } else if (iconImage == null && vanillaIcon == null) {
             iconImage = placeholderIcon();
         }
-        String iconPath = "textures/" + ConversionContext.NAMESPACE + "/items/" + flat;
+        String iconPath = PackPaths.fit("textures/" + ConversionContext.NAMESPACE + "/items/" + flat);
         if (vanillaIcon != null) {
             // A vanilla texture the content plugin's pack does not carry: Bedrock's own copy of it.
             ctx.bedrockPack().itemTexture(icon, vanillaIcon);
@@ -334,7 +334,7 @@ public final class ItemConverter {
                 }
             }
             atlas = TextureAtlas.build(textures);
-            texturePath = "textures/" + ConversionContext.NAMESPACE + "/models/" + flat;
+            texturePath = PackPaths.fit("textures/" + ConversionContext.NAMESPACE + "/models/" + flat);
             ctx.bedrockPack().file(texturePath + ".png", Textures.png(atlas.image()));
             if (itemDyed) {
                 ctx.bedrockPack().file(texturePath + "_dyed.tga",

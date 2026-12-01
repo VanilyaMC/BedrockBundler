@@ -200,7 +200,7 @@ public final class BlockConverter {
             BufferedImage image = ctx.textures().load(textureId);
             transparent = image != null && Textures.hasTransparency(image);
             if (!ctx.bedrockPack().hasTerrainTexture(key) && image != null) {
-                String path = "textures/" + ConversionContext.NAMESPACE + "/blocks/" + id.flat();
+                String path = PackPaths.fit("textures/" + ConversionContext.NAMESPACE + "/blocks/" + id.flat());
                 ctx.bedrockPack().file(path + ".png", Textures.png(image));
                 ctx.bedrockPack().terrainTexture(key, path);
             }
